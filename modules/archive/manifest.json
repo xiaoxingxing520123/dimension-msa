@@ -1,0 +1,185 @@
+{
+  "id": "archive",
+  "name": "档案建立与修改",
+  "group": "基础档案",
+  "icon": "▤",
+  "order": 1,
+  "kind": "crud",
+  "table": "dim_archive",
+  "order_by": "id DESC",
+  "description": "尺寸档案主数据：图号、规格、公差、材质，支持建立、修改与版本留痕。",
+  "notice": "尺寸档案是全系统的主数据源，其它模块通过「档案编号」关联。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "档案编号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "DIM-001"
+    },
+    {
+      "name": "name",
+      "label": "名称",
+      "type": "text",
+      "required": true,
+      "len": 120,
+      "sample": "法兰盘"
+    },
+    {
+      "name": "drawing_no",
+      "label": "图号",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "category",
+      "label": "类别",
+      "type": "select",
+      "options": [
+        {
+          "value": "标准件",
+          "label": "标准件"
+        },
+        {
+          "value": "非标件",
+          "label": "非标件"
+        },
+        {
+          "value": "样件",
+          "label": "样件"
+        },
+        {
+          "value": "治具",
+          "label": "治具"
+        }
+      ]
+    },
+    {
+      "name": "spec",
+      "label": "规格型号",
+      "type": "text",
+      "len": 120
+    },
+    {
+      "name": "nominal",
+      "label": "公称尺寸(mm)",
+      "type": "number"
+    },
+    {
+      "name": "upper_dev",
+      "label": "上偏差(mm)",
+      "type": "number"
+    },
+    {
+      "name": "lower_dev",
+      "label": "下偏差(mm)",
+      "type": "number"
+    },
+    {
+      "name": "unit",
+      "label": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "mm",
+          "label": "mm"
+        },
+        {
+          "value": "cm",
+          "label": "cm"
+        },
+        {
+          "value": "μm",
+          "label": "μm"
+        }
+      ],
+      "default": "mm"
+    },
+    {
+      "name": "material",
+      "label": "材质",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "version",
+      "label": "版本",
+      "type": "text",
+      "len": 30,
+      "default": "A/0"
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "有效",
+          "label": "有效"
+        },
+        {
+          "value": "停用",
+          "label": "停用"
+        },
+        {
+          "value": "待审核",
+          "label": "待审核"
+        }
+      ],
+      "default": "有效"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "DIM-001",
+      "name": "法兰盘外径",
+      "drawing_no": "FL-2026-01",
+      "category": "非标件",
+      "spec": "Ø120",
+      "nominal": 120,
+      "upper_dev": 0.05,
+      "lower_dev": -0.05,
+      "unit": "mm",
+      "material": "45#钢",
+      "version": "A/0",
+      "status": "有效",
+      "remark": "演示档案"
+    },
+    {
+      "code": "DIM-002",
+      "name": "轴套内径",
+      "drawing_no": "SH-2026-08",
+      "category": "标准件",
+      "spec": "Ø30 H7",
+      "nominal": 30,
+      "upper_dev": 0.021,
+      "lower_dev": 0,
+      "unit": "mm",
+      "material": "40Cr",
+      "version": "B/1",
+      "status": "有效",
+      "remark": "演示档案"
+    },
+    {
+      "code": "DIM-003",
+      "name": "支架厚度",
+      "drawing_no": "BR-2026-15",
+      "category": "治具",
+      "spec": "8±0.1",
+      "nominal": 8,
+      "upper_dev": 0.1,
+      "lower_dev": -0.1,
+      "unit": "mm",
+      "material": "铝合金",
+      "version": "A/0",
+      "status": "待审核",
+      "remark": "演示档案"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "supplier",
+  "name": "供应商管理",
+  "group": "基础档案",
+  "icon": "⌂",
+  "order": 2,
+  "kind": "crud",
+  "table": "biz_supplier",
+  "order_by": "id DESC",
+  "description": "供应商与外协单位档案，供入库、采购关联。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "供应商编码",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "SUP-001"
+    },
+    {
+      "name": "name",
+      "label": "名称",
+      "type": "text",
+      "required": true,
+      "len": 150
+    },
+    {
+      "name": "contact",
+      "label": "联系人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "phone",
+      "label": "电话",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "category",
+      "label": "供应类别",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "address",
+      "label": "地址",
+      "type": "text",
+      "len": 200
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "合作中",
+          "label": "合作中"
+        },
+        {
+          "value": "暂停",
+          "label": "暂停"
+        }
+      ],
+      "default": "合作中"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "SUP-DEMO-001",
+      "name": "沪东精密设备有限公司",
+      "contact": "陈经理",
+      "phone": "021-60000001",
+      "category": "量具",
+      "status": "合作中",
+      "remark": "演示供应商"
+    }
+  ]
+}

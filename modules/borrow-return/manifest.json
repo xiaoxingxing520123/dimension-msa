@@ -1,0 +1,116 @@
+{
+  "id": "borrow-return",
+  "name": "借用与归还",
+  "group": "作业管理",
+  "icon": "⇄",
+  "order": 3,
+  "kind": "crud",
+  "table": "biz_borrow",
+  "order_by": "id DESC",
+  "description": "量具/治具借出、到期提醒与归还登记，跟踪保管责任。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "借用单号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "JY-001"
+    },
+    {
+      "name": "item_name",
+      "label": "物品名称",
+      "type": "text",
+      "required": true,
+      "len": 120
+    },
+    {
+      "name": "asset_no",
+      "label": "资产编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "borrower",
+      "label": "借用人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "department",
+      "label": "部门",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "borrow_date",
+      "label": "借出日期",
+      "type": "date"
+    },
+    {
+      "name": "due_date",
+      "label": "应还日期",
+      "type": "date"
+    },
+    {
+      "name": "return_date",
+      "label": "实际归还日期",
+      "type": "date"
+    },
+    {
+      "name": "condition",
+      "label": "归还状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "完好",
+          "label": "完好"
+        },
+        {
+          "value": "损坏",
+          "label": "损坏"
+        },
+        {
+          "value": "待检",
+          "label": "待检"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "借用中",
+          "label": "借用中"
+        },
+        {
+          "value": "已归还",
+          "label": "已归还"
+        },
+        {
+          "value": "逾期",
+          "label": "逾期"
+        }
+      ],
+      "default": "借用中"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "JY-DEMO-001",
+      "item_name": "数显卡尺 0-150mm",
+      "asset_no": "GAUGE-012",
+      "borrower": "王强",
+      "department": "质量部",
+      "status": "借用中",
+      "remark": "演示单据"
+    }
+  ]
+}

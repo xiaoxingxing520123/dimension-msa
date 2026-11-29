@@ -1,0 +1,23 @@
+{
+  "id": "excel-exchange",
+  "name": "Excel 数据交换",
+  "group": "系统管理",
+  "icon": "⊞",
+  "order": 4,
+  "kind": "custom",
+  "description": "所有数据表均支持导出 Excel、下载导入模板、从 Excel/CSV 导入。",
+  "views": [
+    {
+      "name": "批量导出",
+      "description": "在任一模块点击「导出 Excel」"
+    },
+    {
+      "name": "模板下载",
+      "description": "在任一模块点击「导入模板」"
+    },
+    {
+      "name": "数据导入",
+      "description": "在任一模块上传 Excel/CSV"
+    }
+  ]
+}

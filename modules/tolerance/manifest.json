@@ -1,0 +1,91 @@
+{
+  "id": "tolerance",
+  "name": "公差标准",
+  "group": "尺寸业务",
+  "icon": "±",
+  "order": 2,
+  "kind": "crud",
+  "table": "dim_tolerance",
+  "order_by": "id DESC",
+  "description": "维护 GB/ISO 公差等级、尺寸段与公差值，供检测判定时引用。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "标准编号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "TOL-001"
+    },
+    {
+      "name": "name",
+      "label": "标准名称",
+      "type": "text",
+      "required": true,
+      "len": 120
+    },
+    {
+      "name": "standard_no",
+      "label": "标准号",
+      "type": "text",
+      "len": 80,
+      "sample": "GB/T 1804"
+    },
+    {
+      "name": "grade",
+      "label": "精度等级",
+      "type": "text",
+      "len": 40,
+      "sample": "IT7"
+    },
+    {
+      "name": "range_from",
+      "label": "尺寸段起",
+      "type": "number"
+    },
+    {
+      "name": "range_to",
+      "label": "尺寸段止",
+      "type": "number"
+    },
+    {
+      "name": "tolerance_value",
+      "label": "公差值(μm)",
+      "type": "number"
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "有效",
+          "label": "有效"
+        },
+        {
+          "value": "停用",
+          "label": "停用"
+        }
+      ],
+      "default": "有效"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "TOL-DEMO-001",
+      "name": "一般公差 线性尺寸",
+      "standard_no": "GB/T 1804-m",
+      "grade": "m",
+      "range_from": 6,
+      "range_to": 30,
+      "tolerance_value": 200,
+      "status": "有效",
+      "remark": "演示标准"
+    }
+  ]
+}

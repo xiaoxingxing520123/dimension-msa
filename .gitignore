@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 本地数据库（含演示账号与业务数据，不入版本库）
+data/*.accdb
+data/*.mdb
+data/*.ldb
+data/.sql/
+data/excel/
+data/.query.sql
+
+# 日志与临时文件
+*.log
+*.tmp
+.DS_Store
+
+# 运行配置
+.env

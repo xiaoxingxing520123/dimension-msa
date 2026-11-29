@@ -1,0 +1,129 @@
+{
+  "id": "approval",
+  "name": "流程审批",
+  "group": "流程管理",
+  "icon": "◈",
+  "order": 1,
+  "kind": "crud",
+  "table": "biz_approval",
+  "order_by": "id DESC",
+  "description": "统一审批流：提交、初审、复审、驳回、撤回，按金额/类型路由。",
+  "notice": "当前为通用审批记录骨架，后续可细化为多级审批与金额路由。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "审批单号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "SP-001"
+    },
+    {
+      "name": "title",
+      "label": "标题",
+      "type": "text",
+      "required": true,
+      "len": 160
+    },
+    {
+      "name": "doc_type",
+      "label": "单据类型",
+      "type": "select",
+      "options": [
+        {
+          "value": "入库",
+          "label": "入库"
+        },
+        {
+          "value": "领料",
+          "label": "领料"
+        },
+        {
+          "value": "借用",
+          "label": "借用"
+        },
+        {
+          "value": "报废",
+          "label": "报废"
+        },
+        {
+          "value": "档案变更",
+          "label": "档案变更"
+        }
+      ]
+    },
+    {
+      "name": "applicant",
+      "label": "申请人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "submit_date",
+      "label": "提交日期",
+      "type": "date"
+    },
+    {
+      "name": "current_level",
+      "label": "当前层级",
+      "type": "int"
+    },
+    {
+      "name": "required_levels",
+      "label": "所需层级",
+      "type": "int"
+    },
+    {
+      "name": "approver",
+      "label": "审批人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "decision",
+      "label": "审批结果",
+      "type": "select",
+      "options": [
+        {
+          "value": "待审批",
+          "label": "待审批"
+        },
+        {
+          "value": "通过",
+          "label": "通过"
+        },
+        {
+          "value": "驳回",
+          "label": "驳回"
+        },
+        {
+          "value": "已撤回",
+          "label": "已撤回"
+        }
+      ],
+      "default": "待审批"
+    },
+    {
+      "name": "decision_date",
+      "label": "审批日期",
+      "type": "date"
+    },
+    {
+      "name": "opinion",
+      "label": "审批意见",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "SP-DEMO-001",
+      "title": "演示：法兰盘入库审批",
+      "doc_type": "入库",
+      "applicant": "张伟",
+      "current_level": 1,
+      "required_levels": 2,
+      "decision": "待审批",
+      "remark": "演示单据"
+    }
+  ]
+}

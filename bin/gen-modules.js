@@ -1,0 +1,353 @@
+'use strict';
+/** 一次性生成全部模块骨架；也是日后新增模块的参考实现 */
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const MOD = path.join(ROOT, 'modules');
+
+const F = (name, label, type = 'text', extra = {}) => ({ name, label, type, ...extra });
+const ST = { options: [
+  { value: '草稿', label: '草稿' }, { value: '待审批', label: '待审批' },
+  { value: '已完成', label: '已完成' }, { value: '已驳回', label: '已驳回' },
+] };
+const YESNO = { options: [{ value: '是', label: '是' }, { value: '否', label: '否' }] };
+
+const modules = [
+/* ==================== 用户点名的 9 个模块 ==================== */
+{
+  id: 'archive', name: '档案建立与修改', group: '基础档案', icon: '▤', order: 1, kind: 'crud',
+  table: 'dim_archive', order_by: 'id DESC',
+  description: '尺寸档案主数据：图号、规格、公差、材质，支持建立、修改与版本留痕。',
+  notice: '尺寸档案是全系统的主数据源，其它模块通过「档案编号」关联。',
+  fields: [
+    F('code', '档案编号', 'text', { required: true, len: 60, sample: 'DIM-001' }),
+    F('name', '名称', 'text', { required: true, len: 120, sample: '法兰盘' }),
+    F('drawing_no', '图号', 'text', { len: 80 }),
+    F('category', '类别', 'select', { options: [{ value: '标准件', label: '标准件' }, { value: '非标件', label: '非标件' }, { value: '样件', label: '样件' }, { value: '治具', label: '治具' }] }),
+    F('spec', '规格型号', 'text', { len: 120 }),
+    F('nominal', '公称尺寸(mm)', 'number'),
+    F('upper_dev', '上偏差(mm)', 'number'),
+    F('lower_dev', '下偏差(mm)', 'number'),
+    F('unit', '单位', 'select', { options: [{ value: 'mm', label: 'mm' }, { value: 'cm', label: 'cm' }, { value: 'μm', label: 'μm' }], default: 'mm' }),
+    F('material', '材质', 'text', { len: 80 }),
+    F('version', '版本', 'text', { len: 30, default: 'A/0' }),
+    F('status', '状态', 'select', { options: [{ value: '有效', label: '有效' }, { value: '停用', label: '停用' }, { value: '待审核', label: '待审核' }], default: '有效' }),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [
+    { code: 'DIM-001', name: '法兰盘外径', drawing_no: 'FL-2026-01', category: '非标件', spec: 'Ø120', nominal: 120, upper_dev: 0.05, lower_dev: -0.05, unit: 'mm', material: '45#钢', version: 'A/0', status: '有效', remark: '演示档案' },
+    { code: 'DIM-002', name: '轴套内径', drawing_no: 'SH-2026-08', category: '标准件', spec: 'Ø30 H7', nominal: 30, upper_dev: 0.021, lower_dev: 0, unit: 'mm', material: '40Cr', version: 'B/1', status: '有效', remark: '演示档案' },
+    { code: 'DIM-003', name: '支架厚度', drawing_no: 'BR-2026-15', category: '治具', spec: '8±0.1', nominal: 8, upper_dev: 0.1, lower_dev: -0.1, unit: 'mm', material: '铝合金', version: 'A/0', status: '待审核', remark: '演示档案' },
+  ],
+},
+{
+  id: 'inbound', name: '入库模块', group: '作业管理', icon: '⇩', order: 1, kind: 'crud',
+  table: 'biz_inbound', order_by: 'id DESC',
+  description: '物料/量具入库登记，记录批次、数量、货位与来源。',
+  fields: [
+    F('code', '入库单号', 'text', { required: true, len: 60, sample: 'RK-001' }),
+    F('archive_code', '档案编号', 'text', { len: 60 }),
+    F('name', '物料名称', 'text', { required: true, len: 120 }),
+    F('spec', '规格', 'text', { len: 120 }),
+    F('qty', '数量', 'int'),
+    F('unit', '单位', 'text', { len: 20, default: '件' }),
+    F('batch_no', '批次号', 'text', { len: 60 }),
+    F('source', '来源/供应商', 'text', { len: 120 }),
+    F('location', '存放货位', 'text', { len: 60 }),
+    F('inbound_date', '入库日期', 'date'),
+    F('operator', '经办人', 'text', { len: 50 }),
+    F('status', '状态', 'select', ST),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [
+    { code: 'RK-DEMO-001', name: '法兰盘外径规', spec: 'Ø120', qty: 20, unit: '件', batch_no: 'B2601', source: '沪东精密', location: 'A-01-01', status: '已完成', remark: '演示单据' },
+  ],
+},
+{
+  id: 'query-pick', name: '查询与领料', group: '作业管理', icon: '⇧', order: 2, kind: 'crud',
+  table: 'biz_pick', order_by: 'id DESC',
+  description: '库存查询与领料申请：按档案/批次查库存，登记领用人、用途与数量。',
+  fields: [
+    F('code', '领料单号', 'text', { required: true, len: 60, sample: 'LL-001' }),
+    F('archive_code', '档案编号', 'text', { len: 60 }),
+    F('name', '物料名称', 'text', { required: true, len: 120 }),
+    F('qty', '领用数量', 'int'),
+    F('unit', '单位', 'text', { len: 20 }),
+    F('applicant', '领用人', 'text', { len: 50 }),
+    F('department', '部门', 'text', { len: 80 }),
+    F('purpose', '用途', 'text', { len: 160 }),
+    F('pick_date', '领料日期', 'date'),
+    F('status', '状态', 'select', ST),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'LL-DEMO-001', name: '轴套内径规', qty: 3, applicant: '李娜', department: '尺寸室', purpose: '日常检验', status: '已完成', remark: '演示单据' }],
+},
+{
+  id: 'borrow-return', name: '借用与归还', group: '作业管理', icon: '⇄', order: 3, kind: 'crud',
+  table: 'biz_borrow', order_by: 'id DESC',
+  description: '量具/治具借出、到期提醒与归还登记，跟踪保管责任。',
+  fields: [
+    F('code', '借用单号', 'text', { required: true, len: 60, sample: 'JY-001' }),
+    F('item_name', '物品名称', 'text', { required: true, len: 120 }),
+    F('asset_no', '资产编号', 'text', { len: 60 }),
+    F('borrower', '借用人', 'text', { len: 50 }),
+    F('department', '部门', 'text', { len: 80 }),
+    F('borrow_date', '借出日期', 'date'),
+    F('due_date', '应还日期', 'date'),
+    F('return_date', '实际归还日期', 'date'),
+    F('condition', '归还状态', 'select', { options: [{ value: '完好', label: '完好' }, { value: '损坏', label: '损坏' }, { value: '待检', label: '待检' }] }),
+    F('status', '状态', 'select', { options: [{ value: '借用中', label: '借用中' }, { value: '已归还', label: '已归还' }, { value: '逾期', label: '逾期' }], default: '借用中' }),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'JY-DEMO-001', item_name: '数显卡尺 0-150mm', asset_no: 'GAUGE-012', borrower: '王强', department: '质量部', status: '借用中', remark: '演示单据' }],
+},
+{
+  id: 'approval', name: '流程审批', group: '流程管理', icon: '◈', order: 1, kind: 'crud',
+  table: 'biz_approval', order_by: 'id DESC',
+  description: '统一审批流：提交、初审、复审、驳回、撤回，按金额/类型路由。',
+  notice: '当前为通用审批记录骨架，后续可细化为多级审批与金额路由。',
+  fields: [
+    F('code', '审批单号', 'text', { required: true, len: 60, sample: 'SP-001' }),
+    F('title', '标题', 'text', { required: true, len: 160 }),
+    F('doc_type', '单据类型', 'select', { options: [{ value: '入库', label: '入库' }, { value: '领料', label: '领料' }, { value: '借用', label: '借用' }, { value: '报废', label: '报废' }, { value: '档案变更', label: '档案变更' }] }),
+    F('applicant', '申请人', 'text', { len: 50 }),
+    F('submit_date', '提交日期', 'date'),
+    F('current_level', '当前层级', 'int'),
+    F('required_levels', '所需层级', 'int'),
+    F('approver', '审批人', 'text', { len: 50 }),
+    F('decision', '审批结果', 'select', { options: [{ value: '待审批', label: '待审批' }, { value: '通过', label: '通过' }, { value: '驳回', label: '驳回' }, { value: '已撤回', label: '已撤回' }], default: '待审批' }),
+    F('decision_date', '审批日期', 'date'),
+    F('opinion', '审批意见', 'memo'),
+  ],
+  seed: [{ code: 'SP-DEMO-001', title: '演示：法兰盘入库审批', doc_type: '入库', applicant: '张伟', current_level: 1, required_levels: 2, decision: '待审批', remark: '演示单据' }],
+},
+{
+  id: 'users-roles', name: '用户与岗位', group: '系统管理', icon: '♙', order: 1, kind: 'crud',
+  table: 'sys_accounts', order_by: 'id DESC', seed_key: 'employee_no',
+  description: '工号账号、岗位角色、部门与状态；密码由 bcrypt 加密存储。',
+  notice: '管理员可新建工号、改岗位、重置密码（重置脚本见 README）。密码哈希字段已隐藏。',
+  fields: [
+    F('employee_no', '工号', 'text', { required: true, len: 50, sample: 'E004' }),
+    F('name', '姓名', 'text', { required: true, len: 50 }),
+    F('role', '岗位', 'select', { options: [{ value: 'admin', label: '系统管理员' }, { value: 'manager', label: '尺寸主管' }, { value: 'operator', label: '尺寸管理员' }, { value: 'viewer', label: '只读查看' }], default: 'viewer' }),
+    F('department', '部门', 'text', { len: 80 }),
+    F('status', '状态', 'select', { options: [{ value: 'active', label: '启用' }, { value: 'disabled', label: '停用' }], default: 'active' }),
+    F('must_change', '需改密', 'bool', { default: true }),
+    F('last_login_at', '最后登录', 'date', { hidden: true }),
+    F('password_hash', '密码哈希', 'text', { len: 200, hidden: true, readonly: true }),
+  ],
+  seed: [],
+},
+{
+  id: 'handheld', name: '手持连接与使用', group: '设备集成', icon: '▣', order: 1, kind: 'crud',
+  table: 'dev_handheld', order_by: 'id DESC',
+  description: 'PDA/扫码枪等手持设备登记、连接方式配置、同步状态与使用情况。',
+  notice: '当前为设备台账骨架；实际扫码指令与数据回传接口可按你后续要求接入。',
+  fields: [
+    F('code', '设备编号', 'text', { required: true, len: 60, sample: 'PDA-001' }),
+    F('name', '设备名称', 'text', { required: true, len: 100 }),
+    F('model', '型号', 'text', { len: 80 }),
+    F('conn_type', '连接方式', 'select', { options: [{ value: 'WiFi', label: 'WiFi' }, { value: '蓝牙', label: '蓝牙' }, { value: 'USB', label: 'USB' }, { value: '串口', label: '串口' }] }),
+    F('ip_address', 'IP地址', 'text', { len: 60 }),
+    F('port', '端口', 'text', { len: 20 }),
+    F('bonded_user', '绑定使用人', 'text', { len: 50 }),
+    F('battery', '电量(%)', 'int'),
+    F('status', '状态', 'select', { options: [{ value: '在线', label: '在线' }, { value: '离线', label: '离线' }, { value: '故障', label: '故障' }], default: '离线' }),
+    F('last_sync', '最后同步', 'date'),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'PDA-DEMO-001', name: '手持扫码终端', model: 'MT90', conn_type: 'WiFi', ip_address: '192.168.1.50', status: '离线', remark: '演示设备' }],
+},
+{
+  id: 'inventory-analysis', name: '库存分析', group: '分析报表', icon: '◔', order: 1, kind: 'crud',
+  table: 'an_inventory', order_by: 'id DESC',
+  description: '库存周转、安全库存、库龄与 ABC 分类分析记录。',
+  fields: [
+    F('code', '分析编号', 'text', { required: true, len: 60, sample: 'FX-001' }),
+    F('archive_code', '档案编号', 'text', { len: 60 }),
+    F('name', '物料名称', 'text', { len: 120 }),
+    F('warehouse', '仓库/货位', 'text', { len: 80 }),
+    F('qty', '当前库存', 'int'),
+    F('safety_qty', '安全库存', 'int'),
+    F('monthly_usage', '月均用量', 'int'),
+    F('turnover', '周转率', 'number'),
+    F('abc_class', 'ABC分类', 'select', { options: [{ value: 'A', label: 'A' }, { value: 'B', label: 'B' }, { value: 'C', label: 'C' }] }),
+    F('risk', '风险等级', 'select', { options: [{ value: '正常', label: '正常' }, { value: '低库存', label: '低库存' }, { value: '超储', label: '超储' }, { value: '临期', label: '临期' }] }),
+    F('analysis_date', '分析日期', 'date'),
+    F('suggestion', '建议', 'memo'),
+  ],
+  seed: [{ code: 'FX-DEMO-001', name: '法兰盘外径规', warehouse: 'A-01-01', qty: 18, safety_qty: 20, monthly_usage: 8, abc_class: 'A', risk: '低库存', suggestion: '建议补货', remark: '演示分析' }],
+},
+{
+  id: 'statistics', name: '统计模块', group: '分析报表', icon: '▦', order: 2, kind: 'crud',
+  table: 'rpt_statistics', order_by: 'id DESC',
+  description: '按周期汇总入库、领料、借用与检测数据，形成统计记录。',
+  fields: [
+    F('code', '统计编号', 'text', { required: true, len: 60, sample: 'TJ-001' }),
+    F('stat_type', '统计类型', 'select', { options: [{ value: '入库', label: '入库' }, { value: '领料', label: '领料' }, { value: '借用', label: '借用' }, { value: '检测', label: '检测' }] }),
+    F('period', '统计周期', 'text', { len: 40, sample: '2026-11' }),
+    F('archive_code', '档案编号', 'text', { len: 60 }),
+    F('total_qty', '总数量', 'int'),
+    F('total_amount', '金额', 'money'),
+    F('trend', '趋势', 'select', { options: [{ value: '上升', label: '上升' }, { value: '持平', label: '持平' }, { value: '下降', label: '下降' }] }),
+    F('generated_at', '生成时间', 'date'),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'TJ-DEMO-001', stat_type: '入库', period: '2026-11', total_qty: 220, total_amount: 4400, trend: '上升', remark: '演示统计' }],
+},
+
+/* ==================== 我补充的模块 ==================== */
+{
+  id: 'inspection', name: '尺寸检测记录', group: '尺寸业务', icon: '◇', order: 1, kind: 'crud',
+  table: 'dim_inspection', order_by: 'id DESC',
+  description: '记录每次尺寸实测值、判定结果、所用量具与检测人，支持追溯。',
+  fields: [
+    F('code', '检测单号', 'text', { required: true, len: 60, sample: 'JC-001' }),
+    F('archive_code', '档案编号', 'text', { len: 60 }),
+    F('sample_name', '样品名称', 'text', { required: true, len: 120 }),
+    F('batch_no', '批次号', 'text', { len: 60 }),
+    F('inspector', '检测人', 'text', { len: 50 }),
+    F('inspect_date', '检测日期', 'date'),
+    F('standard_value', '标准值', 'number'),
+    F('upper_dev', '上偏差', 'number'),
+    F('lower_dev', '下偏差', 'number'),
+    F('measure_value', '实测值', 'number'),
+    F('instrument', '量具编号', 'text', { len: 60 }),
+    F('result', '判定', 'select', { options: [{ value: '合格', label: '合格' }, { value: '不合格', label: '不合格' }, { value: '待判定', label: '待判定' }], default: '待判定' }),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'JC-DEMO-001', archive_code: 'DIM-001', sample_name: '法兰盘外径', batch_no: 'B2601', inspector: '李娜', standard_value: 120, upper_dev: 0.05, lower_dev: -0.05, measure_value: 120.02, result: '合格', remark: '演示检测' }],
+},
+{
+  id: 'tolerance', name: '公差标准', group: '尺寸业务', icon: '±', order: 2, kind: 'crud',
+  table: 'dim_tolerance', order_by: 'id DESC',
+  description: '维护 GB/ISO 公差等级、尺寸段与公差值，供检测判定时引用。',
+  fields: [
+    F('code', '标准编号', 'text', { required: true, len: 60, sample: 'TOL-001' }),
+    F('name', '标准名称', 'text', { required: true, len: 120 }),
+    F('standard_no', '标准号', 'text', { len: 80, sample: 'GB/T 1804' }),
+    F('grade', '精度等级', 'text', { len: 40, sample: 'IT7' }),
+    F('range_from', '尺寸段起', 'number'),
+    F('range_to', '尺寸段止', 'number'),
+    F('tolerance_value', '公差值(μm)', 'number'),
+    F('status', '状态', 'select', { options: [{ value: '有效', label: '有效' }, { value: '停用', label: '停用' }], default: '有效' }),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'TOL-DEMO-001', name: '一般公差 线性尺寸', standard_no: 'GB/T 1804-m', grade: 'm', range_from: 6, range_to: 30, tolerance_value: 200, status: '有效', remark: '演示标准' }],
+},
+{
+  id: 'gauge', name: '量具台账', group: '尺寸业务', icon: '⌁', order: 3, kind: 'crud',
+  table: 'dim_gauge', order_by: 'id DESC',
+  description: '卡尺、千分尺、量块等量具台账，跟踪精度、保管人与校准有效期。',
+  fields: [
+    F('code', '量具编号', 'text', { required: true, len: 60, sample: 'GAUGE-001' }),
+    F('name', '量具名称', 'text', { required: true, len: 120 }),
+    F('type', '类型', 'select', { options: [{ value: '卡尺', label: '卡尺' }, { value: '千分尺', label: '千分尺' }, { value: '量块', label: '量块' }, { value: '高度尺', label: '高度尺' }, { value: '三坐标', label: '三坐标' }] }),
+    F('model', '规格型号', 'text', { len: 100 }),
+    F('accuracy', '精度', 'text', { len: 60 }),
+    F('custodian', '保管人', 'text', { len: 50 }),
+    F('calibration_date', '校准日期', 'date'),
+    F('expiry_date', '有效期至', 'date'),
+    F('status', '状态', 'select', { options: [{ value: '在用', label: '在用' }, { value: '待校准', label: '待校准' }, { value: '报废', label: '报废' }], default: '在用' }),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'GAUGE-DEMO-001', name: '数显卡尺', type: '卡尺', model: '0-150mm', accuracy: '0.01mm', custodian: '李娜', status: '在用', remark: '演示量具' }],
+},
+{
+  id: 'calibration', name: '校准证书', group: '尺寸业务', icon: '⚑', order: 4, kind: 'crud',
+  table: 'dim_calibration', order_by: 'id DESC',
+  description: '量具校准记录与证书编号管理，临期提醒。',
+  fields: [
+    F('code', '校准单号', 'text', { required: true, len: 60, sample: 'JZ-001' }),
+    F('gauge_code', '量具编号', 'text', { len: 60 }),
+    F('gauge_name', '量具名称', 'text', { len: 120 }),
+    F('calibration_date', '校准日期', 'date'),
+    F('expiry_date', '有效期至', 'date'),
+    F('agency', '校准机构', 'text', { len: 120 }),
+    F('cert_no', '证书编号', 'text', { len: 80 }),
+    F('result', '结果', 'select', { options: [{ value: '合格', label: '合格' }, { value: '限用', label: '限用' }, { value: '不合格', label: '不合格' }] }),
+    F('operator', '经办人', 'text', { len: 50 }),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'JZ-DEMO-001', gauge_code: 'GAUGE-DEMO-001', gauge_name: '数显卡尺', agency: '市计量院', cert_no: 'JZ2026110001', result: '合格', remark: '演示校准' }],
+},
+{
+  id: 'supplier', name: '供应商管理', group: '基础档案', icon: '⌂', order: 2, kind: 'crud',
+  table: 'biz_supplier', order_by: 'id DESC',
+  description: '供应商与外协单位档案，供入库、采购关联。',
+  fields: [
+    F('code', '供应商编码', 'text', { required: true, len: 60, sample: 'SUP-001' }),
+    F('name', '名称', 'text', { required: true, len: 150 }),
+    F('contact', '联系人', 'text', { len: 50 }),
+    F('phone', '电话', 'text', { len: 50 }),
+    F('category', '供应类别', 'text', { len: 80 }),
+    F('address', '地址', 'text', { len: 200 }),
+    F('status', '状态', 'select', { options: [{ value: '合作中', label: '合作中' }, { value: '暂停', label: '暂停' }], default: '合作中' }),
+    F('remark', '备注', 'memo'),
+  ],
+  seed: [{ code: 'SUP-DEMO-001', name: '沪东精密设备有限公司', contact: '陈经理', phone: '021-60000001', category: '量具', status: '合作中', remark: '演示供应商' }],
+},
+{
+  id: 'report-board', name: '报表看板', group: '分析报表', icon: '◫', order: 3, kind: 'custom',
+  description: '综合看板：库存、检测合格率、借用归还、临期校准等图表。',
+  views: [
+    { name: '库存总览', description: '按仓库/类别汇总库存数量与金额' },
+    { name: '检测合格率', description: '按批次、检测人统计合格率趋势' },
+    { name: '借用归还看板', description: '在借数量、逾期清单、归还率' },
+    { name: '校准临期提醒', description: '30 天内到期量具清单' },
+  ],
+},
+{
+  id: 'audit-log', name: '操作审计日志', group: '系统管理', icon: '☷', order: 2, kind: 'crud',
+  table: 'sys_audit_log', order_by: 'id DESC', permissions: ['admin'],
+  description: '记录登录、增删改、导入等操作，仅管理员可查看。',
+  fields: [
+    F('employee_no', '工号', 'text', { len: 50 }),
+    F('name', '姓名', 'text', { len: 50 }),
+    F('action', '动作', 'text', { len: 80 }),
+    F('target', '对象', 'text', { len: 120 }),
+    F('detail', '详情', 'memo'),
+    F('ip', 'IP', 'text', { len: 50 }),
+    F('happened_at', '时间', 'date'),
+  ],
+  seed: [],
+},
+{
+  id: 'system-settings', name: '系统参数', group: '系统管理', icon: '⚙', order: 3, kind: 'crud',
+  table: 'sys_settings', order_by: 'id DESC', permissions: ['admin', 'manager'],
+  description: '系统级参数配置：预警阈值、编号规则、审批层级等。',
+  fields: [
+    F('code', '参数键', 'text', { required: true, len: 60, sample: 'low_stock_threshold' }),
+    F('name', '参数名称', 'text', { required: true, len: 120 }),
+    F('value', '参数值', 'text', { len: 200 }),
+    F('category', '分类', 'select', { options: [{ value: '预警', label: '预警' }, { value: '编号', label: '编号' }, { value: '审批', label: '审批' }, { value: '其他', label: '其他' }] }),
+    F('description', '说明', 'memo'),
+  ],
+  seed: [
+    { code: 'low_stock_threshold', name: '低库存预警阈值', value: '20', category: '预警', description: '库存低于此值提示补货' },
+    { code: 'calibration_alert_days', name: '校准临期提醒天数', value: '30', category: '预警', description: '证书到期前多少天提醒' },
+  ],
+},
+{
+  id: 'excel-exchange', name: 'Excel 数据交换', group: '系统管理', icon: '⊞', order: 4, kind: 'custom',
+  description: '所有数据表均支持导出 Excel、下载导入模板、从 Excel/CSV 导入。',
+  views: [
+    { name: '批量导出', description: '在任一模块点击「导出 Excel」' },
+    { name: '模板下载', description: '在任一模块点击「导入模板」' },
+    { name: '数据导入', description: '在任一模块上传 Excel/CSV' },
+  ],
+},
+];
+
+if (!fs.existsSync(MOD)) fs.mkdirSync(MOD, { recursive: true });
+for (const m of modules) {
+  const dir = path.join(MOD, m.id);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'manifest.json');
+  if (fs.existsSync(file) && process.argv[2] !== '--force') {
+    console.log('SKIP', m.id); continue;
+  }
+  fs.writeFileSync(file, JSON.stringify(m, null, 2) + '\n', 'utf8');
+  console.log('WROTE', m.id, m.table || '(no table)');
+}
+console.log('TOTAL', modules.length);

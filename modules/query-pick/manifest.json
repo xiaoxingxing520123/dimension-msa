@@ -1,0 +1,108 @@
+{
+  "id": "query-pick",
+  "name": "查询与领料",
+  "group": "作业管理",
+  "icon": "⇧",
+  "order": 2,
+  "kind": "crud",
+  "table": "biz_pick",
+  "order_by": "id DESC",
+  "description": "库存查询与领料申请：按档案/批次查库存，登记领用人、用途与数量。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "领料单号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "LL-001"
+    },
+    {
+      "name": "archive_code",
+      "label": "档案编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "name",
+      "label": "物料名称",
+      "type": "text",
+      "required": true,
+      "len": 120
+    },
+    {
+      "name": "qty",
+      "label": "领用数量",
+      "type": "int"
+    },
+    {
+      "name": "unit",
+      "label": "单位",
+      "type": "text",
+      "len": 20
+    },
+    {
+      "name": "applicant",
+      "label": "领用人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "department",
+      "label": "部门",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "purpose",
+      "label": "用途",
+      "type": "text",
+      "len": 160
+    },
+    {
+      "name": "pick_date",
+      "label": "领料日期",
+      "type": "date"
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "草稿",
+          "label": "草稿"
+        },
+        {
+          "value": "待审批",
+          "label": "待审批"
+        },
+        {
+          "value": "已完成",
+          "label": "已完成"
+        },
+        {
+          "value": "已驳回",
+          "label": "已驳回"
+        }
+      ]
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "LL-DEMO-001",
+      "name": "轴套内径规",
+      "qty": 3,
+      "applicant": "李娜",
+      "department": "尺寸室",
+      "purpose": "日常检验",
+      "status": "已完成",
+      "remark": "演示单据"
+    }
+  ]
+}

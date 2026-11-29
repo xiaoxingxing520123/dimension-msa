@@ -1,0 +1,117 @@
+{
+  "id": "inspection",
+  "name": "尺寸检测记录",
+  "group": "尺寸业务",
+  "icon": "◇",
+  "order": 1,
+  "kind": "crud",
+  "table": "dim_inspection",
+  "order_by": "id DESC",
+  "description": "记录每次尺寸实测值、判定结果、所用量具与检测人，支持追溯。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "检测单号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "JC-001"
+    },
+    {
+      "name": "archive_code",
+      "label": "档案编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "sample_name",
+      "label": "样品名称",
+      "type": "text",
+      "required": true,
+      "len": 120
+    },
+    {
+      "name": "batch_no",
+      "label": "批次号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "inspector",
+      "label": "检测人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "inspect_date",
+      "label": "检测日期",
+      "type": "date"
+    },
+    {
+      "name": "standard_value",
+      "label": "标准值",
+      "type": "number"
+    },
+    {
+      "name": "upper_dev",
+      "label": "上偏差",
+      "type": "number"
+    },
+    {
+      "name": "lower_dev",
+      "label": "下偏差",
+      "type": "number"
+    },
+    {
+      "name": "measure_value",
+      "label": "实测值",
+      "type": "number"
+    },
+    {
+      "name": "instrument",
+      "label": "量具编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "result",
+      "label": "判定",
+      "type": "select",
+      "options": [
+        {
+          "value": "合格",
+          "label": "合格"
+        },
+        {
+          "value": "不合格",
+          "label": "不合格"
+        },
+        {
+          "value": "待判定",
+          "label": "待判定"
+        }
+      ],
+      "default": "待判定"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "JC-DEMO-001",
+      "archive_code": "DIM-001",
+      "sample_name": "法兰盘外径",
+      "batch_no": "B2601",
+      "inspector": "李娜",
+      "standard_value": 120,
+      "upper_dev": 0.05,
+      "lower_dev": -0.05,
+      "measure_value": 120.02,
+      "result": "合格",
+      "remark": "演示检测"
+    }
+  ]
+}

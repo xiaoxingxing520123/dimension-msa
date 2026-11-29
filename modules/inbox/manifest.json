@@ -1,0 +1,11 @@
+{
+  "id": "inbox",
+  "name": "信息中心",
+  "group": "信息中心",
+  "group_order": 0,
+  "icon": "✉",
+  "order": 1,
+  "kind": "custom",
+  "permissions": ["admin", "manager", "operator", "viewer"],
+  "description": "任务待办、已办任务、我发起的任务；审批支持同意、不同意、拒绝（拒绝须填理由）。"
+}

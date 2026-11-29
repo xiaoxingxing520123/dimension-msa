@@ -1,0 +1,122 @@
+{
+  "id": "handheld",
+  "name": "手持连接与使用",
+  "group": "设备集成",
+  "icon": "▣",
+  "order": 1,
+  "kind": "crud",
+  "table": "dev_handheld",
+  "order_by": "id DESC",
+  "description": "PDA/扫码枪等手持设备登记、连接方式配置、同步状态与使用情况。",
+  "notice": "当前为设备台账骨架；实际扫码指令与数据回传接口可按你后续要求接入。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "设备编号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "PDA-001"
+    },
+    {
+      "name": "name",
+      "label": "设备名称",
+      "type": "text",
+      "required": true,
+      "len": 100
+    },
+    {
+      "name": "model",
+      "label": "型号",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "conn_type",
+      "label": "连接方式",
+      "type": "select",
+      "options": [
+        {
+          "value": "WiFi",
+          "label": "WiFi"
+        },
+        {
+          "value": "蓝牙",
+          "label": "蓝牙"
+        },
+        {
+          "value": "USB",
+          "label": "USB"
+        },
+        {
+          "value": "串口",
+          "label": "串口"
+        }
+      ]
+    },
+    {
+      "name": "ip_address",
+      "label": "IP地址",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "port",
+      "label": "端口",
+      "type": "text",
+      "len": 20
+    },
+    {
+      "name": "bonded_user",
+      "label": "绑定使用人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "battery",
+      "label": "电量(%)",
+      "type": "int"
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "在线",
+          "label": "在线"
+        },
+        {
+          "value": "离线",
+          "label": "离线"
+        },
+        {
+          "value": "故障",
+          "label": "故障"
+        }
+      ],
+      "default": "离线"
+    },
+    {
+      "name": "last_sync",
+      "label": "最后同步",
+      "type": "date"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "PDA-DEMO-001",
+      "name": "手持扫码终端",
+      "model": "MT90",
+      "conn_type": "WiFi",
+      "ip_address": "192.168.1.50",
+      "status": "离线",
+      "remark": "演示设备"
+    }
+  ]
+}

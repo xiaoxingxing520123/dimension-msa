@@ -1,0 +1,96 @@
+{
+  "id": "calibration",
+  "name": "校准证书",
+  "group": "尺寸业务",
+  "icon": "⚑",
+  "order": 4,
+  "kind": "crud",
+  "table": "dim_calibration",
+  "order_by": "id DESC",
+  "description": "量具校准记录与证书编号管理，临期提醒。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "校准单号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "JZ-001"
+    },
+    {
+      "name": "gauge_code",
+      "label": "量具编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "gauge_name",
+      "label": "量具名称",
+      "type": "text",
+      "len": 120
+    },
+    {
+      "name": "calibration_date",
+      "label": "校准日期",
+      "type": "date"
+    },
+    {
+      "name": "expiry_date",
+      "label": "有效期至",
+      "type": "date"
+    },
+    {
+      "name": "agency",
+      "label": "校准机构",
+      "type": "text",
+      "len": 120
+    },
+    {
+      "name": "cert_no",
+      "label": "证书编号",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "result",
+      "label": "结果",
+      "type": "select",
+      "options": [
+        {
+          "value": "合格",
+          "label": "合格"
+        },
+        {
+          "value": "限用",
+          "label": "限用"
+        },
+        {
+          "value": "不合格",
+          "label": "不合格"
+        }
+      ]
+    },
+    {
+      "name": "operator",
+      "label": "经办人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "JZ-DEMO-001",
+      "gauge_code": "GAUGE-DEMO-001",
+      "gauge_name": "数显卡尺",
+      "agency": "市计量院",
+      "cert_no": "JZ2026110001",
+      "result": "合格",
+      "remark": "演示校准"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "inventory-analysis",
+  "name": "库存分析",
+  "group": "分析报表",
+  "icon": "◔",
+  "order": 1,
+  "kind": "crud",
+  "table": "an_inventory",
+  "order_by": "id DESC",
+  "description": "库存周转、安全库存、库龄与 ABC 分类分析记录。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "分析编号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "FX-001"
+    },
+    {
+      "name": "archive_code",
+      "label": "档案编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "name",
+      "label": "物料名称",
+      "type": "text",
+      "len": 120
+    },
+    {
+      "name": "warehouse",
+      "label": "仓库/货位",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "qty",
+      "label": "当前库存",
+      "type": "int"
+    },
+    {
+      "name": "safety_qty",
+      "label": "安全库存",
+      "type": "int"
+    },
+    {
+      "name": "monthly_usage",
+      "label": "月均用量",
+      "type": "int"
+    },
+    {
+      "name": "turnover",
+      "label": "周转率",
+      "type": "number"
+    },
+    {
+      "name": "abc_class",
+      "label": "ABC分类",
+      "type": "select",
+      "options": [
+        {
+          "value": "A",
+          "label": "A"
+        },
+        {
+          "value": "B",
+          "label": "B"
+        },
+        {
+          "value": "C",
+          "label": "C"
+        }
+      ]
+    },
+    {
+      "name": "risk",
+      "label": "风险等级",
+      "type": "select",
+      "options": [
+        {
+          "value": "正常",
+          "label": "正常"
+        },
+        {
+          "value": "低库存",
+          "label": "低库存"
+        },
+        {
+          "value": "超储",
+          "label": "超储"
+        },
+        {
+          "value": "临期",
+          "label": "临期"
+        }
+      ]
+    },
+    {
+      "name": "analysis_date",
+      "label": "分析日期",
+      "type": "date"
+    },
+    {
+      "name": "suggestion",
+      "label": "建议",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "FX-DEMO-001",
+      "name": "法兰盘外径规",
+      "warehouse": "A-01-01",
+      "qty": 18,
+      "safety_qty": 20,
+      "monthly_usage": 8,
+      "abc_class": "A",
+      "risk": "低库存",
+      "suggestion": "建议补货",
+      "remark": "演示分析"
+    }
+  ]
+}

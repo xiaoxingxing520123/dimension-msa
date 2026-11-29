@@ -1,0 +1,123 @@
+{
+  "id": "inbound",
+  "name": "入库模块",
+  "group": "作业管理",
+  "icon": "⇩",
+  "order": 1,
+  "kind": "crud",
+  "table": "biz_inbound",
+  "order_by": "id DESC",
+  "description": "物料/量具入库登记，记录批次、数量、货位与来源。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "入库单号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "RK-001"
+    },
+    {
+      "name": "archive_code",
+      "label": "档案编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "name",
+      "label": "物料名称",
+      "type": "text",
+      "required": true,
+      "len": 120
+    },
+    {
+      "name": "spec",
+      "label": "规格",
+      "type": "text",
+      "len": 120
+    },
+    {
+      "name": "qty",
+      "label": "数量",
+      "type": "int"
+    },
+    {
+      "name": "unit",
+      "label": "单位",
+      "type": "text",
+      "len": 20,
+      "default": "件"
+    },
+    {
+      "name": "batch_no",
+      "label": "批次号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "source",
+      "label": "来源/供应商",
+      "type": "text",
+      "len": 120
+    },
+    {
+      "name": "location",
+      "label": "存放货位",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "inbound_date",
+      "label": "入库日期",
+      "type": "date"
+    },
+    {
+      "name": "operator",
+      "label": "经办人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "草稿",
+          "label": "草稿"
+        },
+        {
+          "value": "待审批",
+          "label": "待审批"
+        },
+        {
+          "value": "已完成",
+          "label": "已完成"
+        },
+        {
+          "value": "已驳回",
+          "label": "已驳回"
+        }
+      ]
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "RK-DEMO-001",
+      "name": "法兰盘外径规",
+      "spec": "Ø120",
+      "qty": 20,
+      "unit": "件",
+      "batch_no": "B2601",
+      "source": "沪东精密",
+      "location": "A-01-01",
+      "status": "已完成",
+      "remark": "演示单据"
+    }
+  ]
+}

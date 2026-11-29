@@ -1,0 +1,97 @@
+{
+  "id": "users-roles",
+  "name": "用户与岗位",
+  "group": "系统管理",
+  "icon": "♙",
+  "order": 1,
+  "kind": "crud",
+  "table": "sys_accounts",
+  "order_by": "id DESC",
+  "seed_key": "employee_no",
+  "description": "工号账号、岗位角色、部门与状态；密码由 bcrypt 加密存储。",
+  "notice": "管理员可新建工号、改岗位、重置密码（重置脚本见 README）。密码哈希字段已隐藏。",
+  "fields": [
+    {
+      "name": "employee_no",
+      "label": "工号",
+      "type": "text",
+      "required": true,
+      "len": 50,
+      "sample": "E004"
+    },
+    {
+      "name": "name",
+      "label": "姓名",
+      "type": "text",
+      "required": true,
+      "len": 50
+    },
+    {
+      "name": "role",
+      "label": "岗位",
+      "type": "select",
+      "options": [
+        {
+          "value": "admin",
+          "label": "系统管理员"
+        },
+        {
+          "value": "manager",
+          "label": "尺寸主管"
+        },
+        {
+          "value": "operator",
+          "label": "尺寸管理员"
+        },
+        {
+          "value": "viewer",
+          "label": "只读查看"
+        }
+      ],
+      "default": "viewer"
+    },
+    {
+      "name": "department",
+      "label": "部门",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "active",
+          "label": "启用"
+        },
+        {
+          "value": "disabled",
+          "label": "停用"
+        }
+      ],
+      "default": "active"
+    },
+    {
+      "name": "must_change",
+      "label": "需改密",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "name": "last_login_at",
+      "label": "最后登录",
+      "type": "date",
+      "hidden": true
+    },
+    {
+      "name": "password_hash",
+      "label": "密码哈希",
+      "type": "text",
+      "len": 200,
+      "hidden": true,
+      "readonly": true
+    }
+  ],
+  "seed": []
+}

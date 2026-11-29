@@ -1,0 +1,120 @@
+{
+  "id": "gauge",
+  "name": "量具台账",
+  "group": "尺寸业务",
+  "icon": "⌁",
+  "order": 3,
+  "kind": "crud",
+  "table": "dim_gauge",
+  "order_by": "id DESC",
+  "description": "卡尺、千分尺、量块等量具台账，跟踪精度、保管人与校准有效期。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "量具编号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "GAUGE-001"
+    },
+    {
+      "name": "name",
+      "label": "量具名称",
+      "type": "text",
+      "required": true,
+      "len": 120
+    },
+    {
+      "name": "type",
+      "label": "类型",
+      "type": "select",
+      "options": [
+        {
+          "value": "卡尺",
+          "label": "卡尺"
+        },
+        {
+          "value": "千分尺",
+          "label": "千分尺"
+        },
+        {
+          "value": "量块",
+          "label": "量块"
+        },
+        {
+          "value": "高度尺",
+          "label": "高度尺"
+        },
+        {
+          "value": "三坐标",
+          "label": "三坐标"
+        }
+      ]
+    },
+    {
+      "name": "model",
+      "label": "规格型号",
+      "type": "text",
+      "len": 100
+    },
+    {
+      "name": "accuracy",
+      "label": "精度",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "custodian",
+      "label": "保管人",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "calibration_date",
+      "label": "校准日期",
+      "type": "date"
+    },
+    {
+      "name": "expiry_date",
+      "label": "有效期至",
+      "type": "date"
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "select",
+      "options": [
+        {
+          "value": "在用",
+          "label": "在用"
+        },
+        {
+          "value": "待校准",
+          "label": "待校准"
+        },
+        {
+          "value": "报废",
+          "label": "报废"
+        }
+      ],
+      "default": "在用"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "GAUGE-DEMO-001",
+      "name": "数显卡尺",
+      "type": "卡尺",
+      "model": "0-150mm",
+      "accuracy": "0.01mm",
+      "custodian": "李娜",
+      "status": "在用",
+      "remark": "演示量具"
+    }
+  ]
+}

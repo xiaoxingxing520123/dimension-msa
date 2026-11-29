@@ -1,0 +1,57 @@
+{
+  "id": "audit-log",
+  "name": "操作审计日志",
+  "group": "系统管理",
+  "icon": "☷",
+  "order": 2,
+  "kind": "crud",
+  "table": "sys_audit_log",
+  "order_by": "id DESC",
+  "permissions": [
+    "admin"
+  ],
+  "description": "记录登录、增删改、导入等操作，仅管理员可查看。",
+  "fields": [
+    {
+      "name": "employee_no",
+      "label": "工号",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "name",
+      "label": "姓名",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "action",
+      "label": "动作",
+      "type": "text",
+      "len": 80
+    },
+    {
+      "name": "target",
+      "label": "对象",
+      "type": "text",
+      "len": 120
+    },
+    {
+      "name": "detail",
+      "label": "详情",
+      "type": "memo"
+    },
+    {
+      "name": "ip",
+      "label": "IP",
+      "type": "text",
+      "len": 50
+    },
+    {
+      "name": "happened_at",
+      "label": "时间",
+      "type": "date"
+    }
+  ],
+  "seed": []
+}

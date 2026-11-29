@@ -1,0 +1,107 @@
+{
+  "id": "statistics",
+  "name": "统计模块",
+  "group": "分析报表",
+  "icon": "▦",
+  "order": 2,
+  "kind": "crud",
+  "table": "rpt_statistics",
+  "order_by": "id DESC",
+  "description": "按周期汇总入库、领料、借用与检测数据，形成统计记录。",
+  "fields": [
+    {
+      "name": "code",
+      "label": "统计编号",
+      "type": "text",
+      "required": true,
+      "len": 60,
+      "sample": "TJ-001"
+    },
+    {
+      "name": "stat_type",
+      "label": "统计类型",
+      "type": "select",
+      "options": [
+        {
+          "value": "入库",
+          "label": "入库"
+        },
+        {
+          "value": "领料",
+          "label": "领料"
+        },
+        {
+          "value": "借用",
+          "label": "借用"
+        },
+        {
+          "value": "检测",
+          "label": "检测"
+        }
+      ]
+    },
+    {
+      "name": "period",
+      "label": "统计周期",
+      "type": "text",
+      "len": 40,
+      "sample": "2026-11"
+    },
+    {
+      "name": "archive_code",
+      "label": "档案编号",
+      "type": "text",
+      "len": 60
+    },
+    {
+      "name": "total_qty",
+      "label": "总数量",
+      "type": "int"
+    },
+    {
+      "name": "total_amount",
+      "label": "金额",
+      "type": "money"
+    },
+    {
+      "name": "trend",
+      "label": "趋势",
+      "type": "select",
+      "options": [
+        {
+          "value": "上升",
+          "label": "上升"
+        },
+        {
+          "value": "持平",
+          "label": "持平"
+        },
+        {
+          "value": "下降",
+          "label": "下降"
+        }
+      ]
+    },
+    {
+      "name": "generated_at",
+      "label": "生成时间",
+      "type": "date"
+    },
+    {
+      "name": "remark",
+      "label": "备注",
+      "type": "memo"
+    }
+  ],
+  "seed": [
+    {
+      "code": "TJ-DEMO-001",
+      "stat_type": "入库",
+      "period": "2026-11",
+      "total_qty": 220,
+      "total_amount": 4400,
+      "trend": "上升",
+      "remark": "演示统计"
+    }
+  ]
+}

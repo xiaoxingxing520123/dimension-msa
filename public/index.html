@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尺寸管理系统 · 模块化框架</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">尺</div>
+    <h1>尺寸管理系统</h1>
+    <p class="sub">模块化可插拔框架 · 工号登录</p>
+    <div class="field"><label>工号</label><input id="emp" class="input" placeholder="如 ADMIN / E001" autocomplete="username"></div>
+    <div class="field"><label>密码</label><input id="pw" class="input" type="password" placeholder="初始密码 1" autocomplete="current-password"></div>
+    <div id="loginErr" class="err"></div>
+    <button id="loginBtn" class="btn primary block">登录系统</button>
+    <div class="login-foot">初始账号：ADMIN（管理员）· E001 主管 · E002 管理员 · E003 只读<br>初始密码均为 <b>1</b>，首次登录请修改</div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand"><span class="brand-mark sm">尺</span><div><b>尺寸管理系统</b><small>模块化框架</small></div></div>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot"><span id="userTag"></span><button id="logoutBtn" class="link">退出</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><h2 id="pageTitle">工作台</h2><p id="pageDesc" class="desc"></p></div>
+      <div class="top-actions">
+        <button id="btnChangePw" class="btn ghost">修改密码</button>
+        <span id="roleTag" class="tag"></span>
+      </div>
+    </header>
+    <div id="content" class="content"></div>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose" class="icon-btn">✕</button></div><div id="modalBody" class="modal-body"></div><div id="modalFoot" class="modal-foot"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

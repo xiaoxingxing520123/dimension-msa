@@ -1,0 +1,27 @@
+{
+  "id": "report-board",
+  "name": "报表看板",
+  "group": "分析报表",
+  "icon": "◫",
+  "order": 3,
+  "kind": "custom",
+  "description": "综合看板：库存、检测合格率、借用归还、临期校准等图表。",
+  "views": [
+    {
+      "name": "库存总览",
+      "description": "按仓库/类别汇总库存数量与金额"
+    },
+    {
+      "name": "检测合格率",
+      "description": "按批次、检测人统计合格率趋势"
+    },
+    {
+      "name": "借用归还看板",
+      "description": "在借数量、逾期清单、归还率"
+    },
+    {
+      "name": "校准临期提醒",
+      "description": "30 天内到期量具清单"
+    }
+  ]
+}
